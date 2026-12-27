@@ -1,5 +1,46 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# empathy compiler
+# Empathy Compiler
 
-Created in [T3 Code](https://t3.codes).
+Empathy Compiler rewrites dry or blunt messages into warmer, more human ones. It ships as a static web demo and a Windows desktop overlay that captures selected text, rewrites it, and replaces it in place.
+
+## Features
+
+- **Web demo** — compact rewrite card with tone selection, plus playful site extras: snowfall, a snack-powered Premium plan, a glass-shatter "Do Not Press" button, a pullable curtain with physics, and a notification bell that shakes the screen.
+- **Desktop overlay** — minimal Whisper Flow-style pill for Windows that captures selected text with `Ctrl+N`, previews tone changes in place, and can copy or replace the result.
+- **AI rewrites** — OpenRouter is used when `OPENROUTER_API_KEY` is set, with Gemini as a fallback.
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+Build the static site:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Desktop overlay
+
+Copy `.env.example` to `.env` and add your provider keys:
+
+- `OPENROUTER_API_KEY` (preferred)
+- `OPENROUTER_MODEL` (optional, defaults to `google/gemini-3.5-flash-lite`)
+- `GEMINI_API_KEY` (optional fallback)
+- `GEMINI_MODEL` (optional)
+
+Then start the Windows overlay:
+
+```bash
+npm run overlay
+```
+
+Provider keys are only used by the local desktop worker/Tauri app. They are never committed and are not needed by the Vercel-hosted web demo.
+
+## Deployment
+
+The Vercel project hosts the static Vite frontend from `dist`. No environment variables are required for deployment.

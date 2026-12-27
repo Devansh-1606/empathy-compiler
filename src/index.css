@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift), 112vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes snowSway {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes panicPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(239, 68, 68, 0.55),
+      0 10px 28px rgba(127, 29, 29, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(239, 68, 68, 0),
+      0 14px 32px rgba(127, 29, 29, 0.55);
+  }
+}
+
+.do-not-press {
+  animation: panicPulse 1.7s ease-out infinite;
+}
+
+@keyframes glassFlash {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes crackDraw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes impactBurst {
+  0% {
+    transform: scale(0.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes glassSettle {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  45% {
+    transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot));
+  }
+  100% {
+    transform: translate3d(
+        calc(var(--dx) * 0.65),
+        calc(var(--dy) * 0.65),
+        0
+      )
+      rotate(calc(var(--rot) * 0.65));
+  }
+}
+
+@keyframes glassFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  10% {
+    transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot));
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--fall-x), var(--fall-y), 0)
+      rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+@keyframes glassMessage {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.glass-flash {
+  opacity: 0;
+  animation: glassFlash 360ms ease-out forwards;
+}
+
+.glass-crack {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.84);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 3px rgba(190, 235, 255, 0.75))
+    drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+  animation: crackDraw 280ms ease-out var(--crack-delay, 0s) both;
+}
+
+.glass-shard {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke: rgba(255, 255, 255, 0.66);
+  stroke-width: 1.05;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  animation: glassSettle 420ms cubic-bezier(0.2, 0.8, 0.2, 1)
+    var(--shard-delay, 0s) both;
+}
+
+.glass-shard-fall {
+  animation: glassFall var(--fall-duration, 1.6s)
+    cubic-bezier(0.35, 0, 0.8, 0.55) var(--fall-delay, 0.4s) forwards;
+}
+
+.glass-impact {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: impactBurst 460ms ease-out forwards;
+}
+
+.glass-message {
+  animation: glassMessage 380ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+}
+
+.curtain-stage {
+  will-change: transform, border-radius, box-shadow;
+  transform-origin: center center;
+}
+
+@keyframes curtainNudge {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-3px, -3px);
+  }
+}
+
+.curtain-corner-hint {
+  animation: curtainNudge 2.6s ease-in-out infinite;
+}
+
+@keyframes screenShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1.015);
+  }
+  10% {
+    transform: translate3d(-6px, 4px, 0) rotate(-0.4deg) scale(1.015);
+  }
+  20% {
+    transform: translate3d(6px, -4px, 0) rotate(0.4deg) scale(1.015);
+  }
+  30% {
+    transform: translate3d(-5px, -3px, 0) rotate(-0.3deg) scale(1.015);
+  }
+  40% {
+    transform: translate3d(5px, 3px, 0) rotate(0.3deg) scale(1.015);
+  }
+  50% {
+    transform: translate3d(-4px, 2px, 0) rotate(-0.2deg) scale(1.015);
+  }
+  60% {
+    transform: translate3d(4px, -2px, 0) rotate(0.2deg) scale(1.015);
+  }
+  70% {
+    transform: translate3d(-3px, 2px, 0) rotate(-0.15deg) scale(1.015);
+  }
+  80% {
+    transform: translate3d(3px, -2px, 0) rotate(0.15deg) scale(1.015);
+  }
+  90% {
+    transform: translate3d(-2px, 1px, 0) rotate(0deg) scale(1.015);
+  }
+}
+
+.screen-shaking {
+  background: #07161f;
+}
+
+.screen-shaking #root {
+  animation: screenShake 0.34s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.snow-flake-fall {
+  position: absolute;
+  top: 0;
+  left: var(--flake-x);
+  animation: snowFall var(--flake-duration) linear var(--flake-delay) infinite;
+  will-change: transform;
+}
+
+.snow-flake-sway {
+  display: block;
+  animation: snowSway var(--flake-sway) ease-in-out infinite alternate;
+}
+
+.snow-flake {
+  display: block;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.95) 45%,
+    rgba(255, 255, 255, 0.55) 100%
+  );
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+  opacity: var(--flake-opacity);
+  filter: blur(var(--flake-blur));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+
+  .snow-flake-fall,
+  .snow-flake-sway,
+  .do-not-press,
+  .glass-flash,
+  .glass-crack,
+  .glass-shard,
+  .glass-impact,
+  .glass-message,
+  .curtain-corner-hint {
+    animation: none;
+  }
+
+  .screen-shaking #root {
+    animation: none;
+  }
+
+  .glass-crack {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(78, 122, 99, 0.06) 25%,
+    rgba(78, 122, 99, 0.16) 50%,
+    rgba(78, 122, 99, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(94, 111, 101, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(94, 111, 101, 0.5);
+}
