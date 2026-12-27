@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Check, Crown, Sparkles, X } from "lucide-react";
 
 function SamosaIcon({ className }: { className?: string }) {
@@ -84,7 +84,11 @@ const PERKS = [
   "Cancel anytime (we'll miss the snacks)",
 ];
 
-export function PremiumPlan() {
+interface PremiumPlanProps {
+  leadingButton?: ReactNode;
+}
+
+export function PremiumPlan({ leadingButton }: PremiumPlanProps) {
   const [open, setOpen] = useState(false);
   const [claimed, setClaimed] = useState(false);
 
@@ -102,15 +106,18 @@ export function PremiumPlan() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="group fixed right-3 top-3 z-40 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/55 bg-gradient-to-b from-[#f8dc93] via-[#e7b74f] to-[#c7912d] px-4 text-[11.5px] font-extrabold uppercase tracking-[0.12em] text-[#3d2a08] shadow-[0_8px_24px_rgba(88,57,10,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.04] active:scale-95 sm:right-5 sm:top-5"
-      >
-        <Crown className="h-4 w-4" />
-        <span>{claimed ? "Snack Premium" : "Go Premium"}</span>
-        <Sparkles className="h-3.5 w-3.5 opacity-80 transition-transform group-hover:rotate-12" />
-      </button>
+      <div className="fixed right-3 top-3 z-40 flex items-center gap-2 sm:right-5 sm:top-5">
+        {leadingButton}
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="group relative inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/55 bg-gradient-to-b from-[#f8dc93] via-[#e7b74f] to-[#c7912d] px-4 text-[11.5px] font-extrabold uppercase tracking-[0.12em] text-[#3d2a08] shadow-[0_8px_24px_rgba(88,57,10,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.04] active:scale-95"
+        >
+          <Crown className="h-4 w-4" />
+          <span>{claimed ? "Snack Premium" : "Go Premium"}</span>
+          <Sparkles className="h-3.5 w-3.5 opacity-80 transition-transform group-hover:rotate-12" />
+        </button>
+      </div>
 
       {open && (
         <div

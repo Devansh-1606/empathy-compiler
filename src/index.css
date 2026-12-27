@@ -256,6 +256,144 @@
   will-change: transform;
 }
 
+#root {
+  transition: filter 520ms ease;
+}
+
+.site-bright-mode body {
+  background: #fffbe9;
+}
+
+.site-bright-mode #root {
+  filter: brightness(1.18) saturate(1.24) contrast(1.02) sepia(0.06);
+}
+
+@keyframes brightGlowPulse {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes brightRaysSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes brightSunPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes brightSparkle {
+  from {
+    opacity: 0.35;
+    filter: brightness(0.9);
+  }
+  to {
+    opacity: 0.9;
+    filter: brightness(1.4);
+  }
+}
+
+.bright-glow {
+  background:
+    radial-gradient(
+      circle at 50% -6%,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 250, 214, 0.9) 18%,
+      rgba(255, 236, 170, 0.55) 42%,
+      rgba(255, 236, 170, 0) 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(255, 252, 236, 0.16) 45%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
+  mix-blend-mode: screen;
+  animation: brightGlowPulse 4.5s ease-in-out infinite;
+}
+
+.bright-rays {
+  position: absolute;
+  left: 50%;
+  top: -70vmax;
+  width: 140vmax;
+  height: 140vmax;
+  margin-left: -70vmax;
+  border-radius: 9999px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.4) 0deg 5deg,
+    rgba(255, 255, 255, 0) 5deg 16deg
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent 0%,
+    #000 18%,
+    #000 48%,
+    transparent 68%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent 0%,
+    #000 18%,
+    #000 48%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  animation: brightRaysSpin 42s linear infinite;
+  will-change: transform;
+}
+
+.bright-sun {
+  position: absolute;
+  left: 50%;
+  top: -110px;
+  width: 300px;
+  height: 300px;
+  margin-left: -150px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    rgba(255, 251, 220, 0.98) 30%,
+    rgba(255, 229, 143, 0.7) 55%,
+    rgba(255, 224, 140, 0) 73%
+  );
+  filter: blur(1px);
+  mix-blend-mode: screen;
+  animation: brightSunPulse 3.8s ease-in-out infinite;
+}
+
+.bright-sparkles {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 1.5px, transparent 2.4px),
+    radial-gradient(circle, rgba(255, 247, 190, 0.9) 0 1.2px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.8px);
+  background-size: 230px 190px, 310px 250px, 160px 140px;
+  background-position: 40px 30px, 130px 80px, 10px 100px;
+  opacity: 0.65;
+  animation: brightSparkle 3.2s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
 .snow-flake-fall {
   position: absolute;
   top: 0;
@@ -303,6 +441,17 @@
   }
 
   .screen-shaking #root {
+    animation: none;
+  }
+
+  #root {
+    transition: none;
+  }
+
+  .bright-glow,
+  .bright-rays,
+  .bright-sun,
+  .bright-sparkles {
     animation: none;
   }
 

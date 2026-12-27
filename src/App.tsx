@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { TriangleAlert } from "lucide-react";
+import { BrightMode, BrightModeOverlay } from "./components/BrightMode";
 import { CurtainStage } from "./components/CurtainStage";
 import { GiantBell } from "./components/GiantBell";
 import { GlassShatter } from "./components/GlassShatter";
@@ -102,6 +103,14 @@ export function App() {
   const [copied, setCopied] = useState(false);
   const [shattered, setShattered] = useState(false);
   const [shatterOrigin, setShatterOrigin] = useState({ x: 0, y: 0 });
+  const [brightMode, setBrightMode] = useState(false);
+
+  useEffect(() => {
+    if (isTauri) return;
+    const root = document.documentElement;
+    root.classList.toggle("site-bright-mode", brightMode);
+    return () => root.classList.remove("site-bright-mode");
+  }, [brightMode, isTauri]);
 
   useEffect(() => {
     if (!isTauri) return;
@@ -225,6 +234,7 @@ export function App() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.5),transparent_58%)]"
           />
+          <BrightModeOverlay bright={brightMode} />
           <Snowfall />
         </>
       )}
@@ -301,7 +311,16 @@ export function App() {
         )}
       </div>
 
-      {!isTauri && <PremiumPlan />}
+      {!isTauri && (
+        <PremiumPlan
+          leadingButton={
+            <BrightMode
+              bright={brightMode}
+              onToggle={() => setBrightMode((value) => !value)}
+            />
+          }
+        />
+      )}
       {!isTauri && <GiantBell />}
 
         {!isTauri && shattered && (
